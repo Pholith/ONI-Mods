@@ -1,0 +1,95 @@
+<Project>
+  <PropertyGroup>
+	<DevModsDirectory Condition="'$(DevModsDirectory)' == ''">$(MSBuildThisFileDirectory)..\..\..\Klei\OxygenNotIncluded\mods\dev</DevModsDirectory>
+	<DeployMods Condition="'$(DeployMods)' == ''">true</DeployMods>
+	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Projects opt in to ILRepack with ModNeedsRepack. -->
+  <ItemGroup Condition="'$(ModNeedsRepack)' == 'true'">
+	<PackageReference Include="ILRepack.Lib.MSBuild.Task"
+					  Version="2.0.45"
+					  PrivateAssets="all"
+					  ExcludeAssets="build;buildTransitive"
+					  GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <UsingTask TaskName="ILRepack" 
+			 AssemblyFile="$(PkgILRepack_Lib_MSBuild_Task)\build\ILRepack.Lib.MSBuild.Task.dll"
+			 Condition="'$(ModNeedsRepack)' == 'true'" />
+
+  <Target Name="ExcludeMergedReferencesFromCopy"
+          BeforeTargets="_CopyFilesMarkedCopyLocal"
+          Condition="'$(ModNeedsRepack)' == 'true'">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+                               Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'PLib' or '%(ReferenceCopyLocalPaths.Filename)' == 'DiscordRPC' or '%(ReferenceCopyLocalPaths.Filename)' == 'Pholib'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Copy assets, merge dependencies, then deploy the finished mod. -->
+  <Target Name="PackageAndDeployMod"
+		  AfterTargets="Build"
+		  Condition="'$(MSBuildProjectName)' != 'Pholib' and '$(IsCrossTargetingBuild)' != 'true'">
+	<ItemGroup Condition="'$(ModCopyAssets)' == 'true'">
+	  <ModAnim Include="$(MSBuildProjectDirectory)\anim\**\*" />
+	  <ModTranslations Include="$(MSBuildProjectDirectory)\translations\**\*" />
+	  <ModAssets Include="$(MSBuildProjectDirectory)\screen1.png" />
+	  <ModAssets Include="$(MSBuildProjectDirectory)\mod.yaml" />
+	  <ModAssets Include="$(MSBuildProjectDirectory)\mod_info.yaml" />
+	  <ModWorldgen Include="$(MSBuildProjectDirectory)\worldgen\**\*"  />
+	  <ModElements Include="$(MSBuildProjectDirectory)\elements\**\*" />
+	  <ModDlc Include="$(MSBuildProjectDirectory)\dlc\**\*"  />
+	  <ModTemplates Include="$(MSBuildProjectDirectory)\templates\**\*"  />
+	</ItemGroup>
+
+	<Copy SourceFiles="@(ModAssets)"
+		  DestinationFiles="@(ModAssets->'$(TargetDir)%(Filename)%(Extension)')"
+		  SkipUnchangedFiles="true" Condition="'$(ModCopyAssets)' == 'true'" />
+	<Copy SourceFiles="@(ModAnim)"
+		  DestinationFiles="@(ModAnim->'$(TargetDir)anim\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(ModTranslations)"
+		  DestinationFiles="@(ModTranslations->'$(TargetDir)translations\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(ModWorldgen)"
+		  DestinationFiles="@(ModWorldgen->'$(TargetDir)worldgen\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(ModElements)"
+		  DestinationFiles="@(ModElements->'$(TargetDir)elements\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(ModDlc)"
+		  DestinationFiles="@(ModDlc->'$(TargetDir)dlc\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(ModTemplates)"
+		  DestinationFiles="@(ModTemplates->'$(TargetDir)templates\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+
+	<CallTarget Targets="RepackMod" Condition="'$(ModNeedsRepack)' == 'true'" />
+
+	<ItemGroup Condition="'$(DeployMods)' == 'true'">
+	  <ModOutput Include="$(TargetDir)**\*" />
+	  <ModOutput Remove="$(TargetDir)PLib.dll;
+						 $(TargetDir)PLib.xml;
+						 $(TargetDir)DiscordRPC.dll;
+						 $(TargetDir)Pholib.dll"
+				 Condition="'$(ModNeedsRepack)' == 'true'" />
+	</ItemGroup>
+	<Copy SourceFiles="@(ModOutput)"
+		  DestinationFiles="@(ModOutput->'$(DevModsDirectory)\$(MSBuildProjectName)\%(RecursiveDir)%(Filename)%(Extension)')"
+		  SkipUnchangedFiles="true" Condition="'$(DeployMods)' == 'true'" />
+  </Target>
+
+  <Target Name="RepackMod">
+	<ItemGroup>
+	  <ModRepackDependency Include="@(ReferencePath)"
+						   Condition="'%(ReferencePath.Filename)' == 'PLib' or '%(ReferencePath.Filename)' == 'DiscordRPC' or '%(ReferencePath.Filename)' == 'Pholib'" />
+	  <ModRepackInput Include="$(IntermediateOutputPath)$(TargetFileName);@(ModRepackDependency)" />
+	  <ModRepackLibraryPath Include="@(ReferencePath->'%(RootDir)%(Directory)')" />
+	</ItemGroup>
+
+	<Error Condition="'@(ModRepackDependency)' == ''" Text="No dependencies were found to merge into $(MSBuildProjectName)." />
+	<MakeDir Directories="$(IntermediateOutputPath)repacked" />
+	<ILRepack InputAssemblies="@(ModRepackInput)"
+			  OutputFile="$(IntermediateOutputPath)repacked\$(TargetFileName)"
+			  LibraryPath="@(ModRepackLibraryPath)"
+			  TargetKind="SameAsPrimaryAssembly"
+			  DebugInfo="false" />
+	<Copy SourceFiles="$(IntermediateOutputPath)repacked\$(TargetFileName)"
+		  DestinationFiles="$(TargetPath)" />
+  </Target>
+</Project>

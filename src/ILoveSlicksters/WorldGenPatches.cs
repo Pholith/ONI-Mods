@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using System;
 using System.Collections.Generic;
-using static ProcGen.Temperature;
+using Range = ProcGen.Temperature.Range;
 
 namespace ILoveSlicksters
 {

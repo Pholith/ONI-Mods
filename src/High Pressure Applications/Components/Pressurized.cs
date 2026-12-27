@@ -6,7 +6,6 @@ namespace High_Pressure_Applications.Components
     [SerializationConfig(MemberSerialization.OptIn)]
     public class Pressurized : KMonoBehaviour, ISaveLoadable
     {
-        [SerializeField]
         public ConduitType ConduitType => conduit == null ? bridge.type : conduit.ConduitType;
 
         public bool IsBridge => bridge != null;

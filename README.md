@@ -25,8 +25,20 @@ If the folder doesn't exist, create it.
       * AnotherMod.dll
 
  On MAC, the path looks like: `/Users/****(username)/Library/Application Support/unity.Klei.Oxygen Not Included/mods/?????????`
- 
+
  On Linux, the path is: `~/config/unity3d/Klei/Oxygen Not Included/mods/Dev/`
+
+### Building the mods (for developers)
+
+The solution targets .NET Standard 2.1 and requires a .NET SDK, NuGet package restore, and the compatible Oxygen Not Included managed assemblies in `src\packages\GameLibs`.     
+The `PholithDuplicant` project also needs `DuperyFixed.dll`.
+`Void` references `CarePackageMod\CarePackagesMod.dll`. 
+Copy the required game DLLs from your installation rather than committing them to this repository.
+
+Mod-specific build options are grouped in `PropertyGroup Label="ModBuild"` in the relevant project files.    
+`ModNeedsRepack` enables dependency merging (PLib most of the time).    
+`ModCopyAssets` enables copying the mod's resources (Animations, translation...).    
+Set the MSBuild property `DeployMods=false` to disable deployment or `DevModsDirectory` to change its destination.
 
 ## Want to translate my mods in your languages ?
 🌐 🇲🇫 🇮🇹 🇩🇪 🇹🇷 🇸🇯 🇵🇸 🇨🇳 🇰🇷 ...   

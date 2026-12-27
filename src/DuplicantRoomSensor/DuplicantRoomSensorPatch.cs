@@ -10,7 +10,7 @@ namespace DuplicantRoomSensor
     {
         public static void Prefix()
         {
-            AddBuilding("Automation", DuplicantRoomSensorConfig.ID, DuplicantRoomSensorConfig.NAME, DuplicantRoomSensorConfig.DESC, DuplicantRoomSensorConfig.EFFECT);
+            AddBuildingWithoutSorting("Automation", DuplicantRoomSensorConfig.ID, DuplicantRoomSensorConfig.NAME, DuplicantRoomSensorConfig.DESC, DuplicantRoomSensorConfig.EFFECT);
         }
     }
 
