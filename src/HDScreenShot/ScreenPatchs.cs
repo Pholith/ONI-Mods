@@ -38,7 +38,20 @@ namespace HDScreenShot
     [HarmonyPatch(typeof(Game), "Load")]
     public static class HDScreenshot_GameOnLoadPatch
     {
-        public static HDScreenshotOptions Settings { get; private set; }
+        private static HDScreenshotOptions settings;
+
+        public static HDScreenshotOptions Settings
+        {
+            get
+            {
+                if (settings == null)
+                {
+                    Logs.Log("HDScreenShot options were not loaded with the game; loading them now.");
+                    ReadSettings();
+                }
+                return settings;
+            }
+        }
 
         public static void Prefix()
         {
@@ -47,12 +60,12 @@ namespace HDScreenShot
         public static void ReadSettings()
         {
             // read the option each time the game is loaded - so we don't need to restart all the game
-            Settings = POptions.ReadSettings<HDScreenshotOptions>();
-            if (Settings == null || Settings.ScreenshotWidth < 1 || Settings.ScreenshotHeight < 1)
+            var loadedSettings = POptions.ReadSettings<HDScreenshotOptions>();
+            if (loadedSettings == null || loadedSettings.ScreenshotWidth < 1 || loadedSettings.ScreenshotHeight < 1)
             {
-                Settings = new HDScreenshotOptions();
+                loadedSettings = new HDScreenshotOptions();
             }
-
+            settings = loadedSettings;
         }
     }
 
@@ -90,6 +103,7 @@ namespace HDScreenShot
         {
             while (true)
             {
+                HDScreenshotOptions settings = HDScreenshot_GameOnLoadPatch.Settings;
                 yield return SequenceUtil.WaitForEndOfFrame;
 
                 savedCameraPos = CameraController.Instance.transform.position;
@@ -132,7 +146,7 @@ namespace HDScreenShot
 
                 // Store renderText
                 RenderTexture active = RenderTexture.active;
-                RenderTexture screenshotTexture = new RenderTexture(HDScreenshot_GameOnLoadPatch.Settings.ScreenshotWidth, HDScreenshot_GameOnLoadPatch.Settings.ScreenshotHeight, 32, RenderTextureFormat.ARGB32);
+                RenderTexture screenshotTexture = new RenderTexture(settings.ScreenshotWidth, settings.ScreenshotHeight, 32, RenderTextureFormat.ARGB32);
                 RenderTexture.active = screenshotTexture;
 
                 LayerMask mask = Traverse.Create(CameraController.Instance).Field<LayerMask>("timelapseCameraCullingMask").Value;
