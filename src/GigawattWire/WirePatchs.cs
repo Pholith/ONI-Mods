@@ -21,10 +21,12 @@ namespace GigaWattWire
                 new POptions().RegisterOptions(this, typeof(WireOptions));
                 GameOnLoadPatch.ReadSettings();
 
+                new PLocalization().Register();
+
                 Strings.Add($"STRINGS.MISC.TAGS.CONDUCTOR", WIRE_STRINGS.MISC.TAGS.CONDUCTOR);
+                Strings.Add($"STRINGS.MISC.TAGS.CONDUCTOR_DESC", WIRE_STRINGS.MISC.TAGS.CONDUCTOR);
                 Strings.Add($"STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID", WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID);
 
-                new PLocalization().Register();
                 Utilities.GenerateStringsTemplate(typeof(WIRE_STRINGS));
 
             }
@@ -59,7 +61,7 @@ namespace GigaWattWire
             Max50kW,
             Max4kW,
             Max5kW,
-            Max1MW,
+            Max2MW,
             Max1GW,
             NumRatings
         }
@@ -92,7 +94,7 @@ namespace GigaWattWire
                 case WattageRating.Max20kW:
                 case WattageRating.Max50kW:
                     return GameUtil.WattageFormatterUnit.Kilowatts;
-                case WattageRating.Max1MW:
+                case WattageRating.Max2MW:
                 case WattageRating.Max1GW:
                     return GameUtil.WattageFormatterUnit.Automatic;
                 default:
@@ -163,8 +165,8 @@ namespace GigaWattWire
 
                 switch (rating.ToExtendedWireWattageRating())
                 {
-                    case WattageRating.Max1MW:
-                        __result = 1e6f;
+                    case WattageRating.Max2MW:
+                        __result = 2e6f;
                         break;
                     case WattageRating.Max1GW:
                         __result = 1e9f;
@@ -424,14 +426,22 @@ namespace GigaWattWire
         {
             public static void Prefix()
             {
-                Utilities.AddBuildingWithoutSorting("Power", JacketedWireConfig.ID, WIRE_STRINGS.JACKETED_WIRE.NAME, WIRE_STRINGS.JACKETED_WIRE.DESC, WIRE_STRINGS.JACKETED_WIRE.EFFECT, GameOnLoadPatch.Settings.EnableJacketedWire);
-                Utilities.AddBuildingWithoutSorting("Power", JacketedWireBridgeConfig.ID, WIRE_STRINGS.JACKETEDWIREBRIDGE.NAME, WIRE_STRINGS.JACKETEDWIREBRIDGE.DESC, WIRE_STRINGS.JACKETEDWIREBRIDGE.EFFECT, GameOnLoadPatch.Settings.EnableJacketedWire);
-                Utilities.AddBuildingWithoutSorting("Power", MegawattWireConfig.ID, WIRE_STRINGS.MEGAWATTWIRE.NAME, WIRE_STRINGS.MEGAWATTWIRE.DESC, WIRE_STRINGS.MEGAWATTWIRE.EFFECT, GameOnLoadPatch.Settings.EnableMegaWattWire);
-                Utilities.AddBuildingWithoutSorting("Power", MegawattWireBridgeConfig.ID, WIRE_STRINGS.MEGAWATTWIREBRIDGE.NAME, WIRE_STRINGS.MEGAWATTWIREBRIDGE.DESC, WIRE_STRINGS.MEGAWATTWIREBRIDGE.EFFECT, GameOnLoadPatch.Settings.EnableMegaWattWire);
-                Utilities.AddBuildingWithoutSorting("Power", GigawattWireConfig.ID, WIRE_STRINGS.GIGAWATTWIRE.NAME, WIRE_STRINGS.GIGAWATTWIRE.DESC, WIRE_STRINGS.GIGAWATTWIRE.EFFECT, GameOnLoadPatch.Settings.EnableGigaWattWire);
-                Utilities.AddBuildingWithoutSorting("Power", GigawattWireBridgeConfig.ID, WIRE_STRINGS.GIGAWATTWIREBRIDGE.NAME, WIRE_STRINGS.GIGAWATTWIREBRIDGE.DESC, WIRE_STRINGS.GIGAWATTWIREBRIDGE.EFFECT, GameOnLoadPatch.Settings.EnableGigaWattWire);
-                Utilities.AddBuildingWithoutSorting("Power", PowerTransformer100kWConfig.ID, WIRE_STRINGS.POWERTRANSFORMER100KW.NAME, WIRE_STRINGS.POWERTRANSFORMER100KW.DESC, WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT, GameOnLoadPatch.Settings.Enable100kWTransformer);
-                Utilities.AddBuildingWithoutSorting("Power", PowerTransformer2MWConfig.ID, WIRE_STRINGS.POWERTRANSFORMER2MW.NAME, WIRE_STRINGS.POWERTRANSFORMER2MW.DESC, WIRE_STRINGS.POWERTRANSFORMER2MW.EFFECT, GameOnLoadPatch.Settings.Enable2MWTranformer);
+                Utilities.AddBuilding("Power", GigawattWireBridgeConfig.ID, WIRE_STRINGS.GIGAWATTWIREBRIDGE.NAME, WIRE_STRINGS.GIGAWATTWIREBRIDGE.DESC, WIRE_STRINGS.GIGAWATTWIREBRIDGE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableGigaWattWire);
+                Utilities.AddBuilding("Power", GigawattWireConfig.ID, WIRE_STRINGS.GIGAWATTWIRE.NAME, WIRE_STRINGS.GIGAWATTWIRE.DESC, WIRE_STRINGS.GIGAWATTWIRE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableGigaWattWire);
+                Utilities.AddBuilding("Power", MegawattWireBridgeConfig.ID, WIRE_STRINGS.MEGAWATTWIREBRIDGE.NAME, WIRE_STRINGS.MEGAWATTWIREBRIDGE.DESC, WIRE_STRINGS.MEGAWATTWIREBRIDGE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableMegaWattWire);
+                Utilities.AddBuilding("Power", MegawattWireConfig.ID, WIRE_STRINGS.MEGAWATTWIRE.NAME, WIRE_STRINGS.MEGAWATTWIRE.DESC, WIRE_STRINGS.MEGAWATTWIRE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableMegaWattWire);
+                Utilities.AddBuilding("Power", JacketedWireBridgeConfig.ID, WIRE_STRINGS.JACKETEDWIREBRIDGE.NAME, WIRE_STRINGS.JACKETEDWIREBRIDGE.DESC, WIRE_STRINGS.JACKETEDWIREBRIDGE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableJacketedWire);
+                Utilities.AddBuilding("Power", JacketedWireConfig.ID, WIRE_STRINGS.JACKETED_WIRE.NAME, WIRE_STRINGS.JACKETED_WIRE.DESC, WIRE_STRINGS.JACKETED_WIRE.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.wires, WireRubberBridgeConfig.ID, GameOnLoadPatch.Settings.EnableJacketedWire);
+                Utilities.AddBuilding("Power", PowerTransformer2MWConfig.ID, WIRE_STRINGS.POWERTRANSFORMER2MW.NAME, WIRE_STRINGS.POWERTRANSFORMER2MW.DESC, WIRE_STRINGS.POWERTRANSFORMER2MW.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.powercontrol, PowerTransformerConfig.ID, GameOnLoadPatch.Settings.Enable2MWTransformer);
+                Utilities.AddBuilding("Power", PowerTransformer50kWConfig.ID, WIRE_STRINGS.POWERTRANSFORMER50KW.NAME, WIRE_STRINGS.POWERTRANSFORMER50KW.DESC, WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT, 
+                    TUNING.BUILDINGS.PlanSubcategoryName.powercontrol, PowerTransformerConfig.ID, GameOnLoadPatch.Settings.Enable50kWTransformer);
             }
         }
 
@@ -455,9 +465,9 @@ namespace GigaWattWire
                     Utilities.AddBuildingTech("RenewableEnergy", MegawattWireBridgeConfig.ID);
                 }
 
-                if (GameOnLoadPatch.Settings.Enable100kWTransformer)
+                if (GameOnLoadPatch.Settings.Enable50kWTransformer)
                 {
-                    Utilities.AddBuildingTech("RenewableEnergy", PowerTransformer100kWConfig.ID);
+                    Utilities.AddBuildingTech("RenewableEnergy", PowerTransformer50kWConfig.ID);
                 }
 
                 // CargoI doesn't work on Spaced Out 
@@ -467,7 +477,7 @@ namespace GigaWattWire
                     Utilities.AddBuildingTech(techId, GigawattWireConfig.ID);
                     Utilities.AddBuildingTech(techId, GigawattWireBridgeConfig.ID);
                 }
-                if (GameOnLoadPatch.Settings.Enable100kWTransformer)
+                if (GameOnLoadPatch.Settings.Enable2MWTransformer)
                 {
                     Utilities.AddBuildingTech(techId, PowerTransformer2MWConfig.ID);
                 }

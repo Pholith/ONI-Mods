@@ -34,7 +34,7 @@ namespace GigaWattWire
         {
             WireUtilityNetworkLink wireUtilityNetworkLink = base.AddNetworkLink(go);
 
-            wireUtilityNetworkLink.maxWattageRating = WirePatchs.WattageRating.Max1MW.ToWireWattageRating();
+            wireUtilityNetworkLink.maxWattageRating = WirePatchs.WattageRating.Max2MW.ToWireWattageRating();
             return wireUtilityNetworkLink;
         }
         public override void DoPostConfigureComplete(GameObject go)

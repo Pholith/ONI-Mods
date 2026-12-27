@@ -66,8 +66,8 @@ msgstr "<link=\"JACKETEDWIREBRIDGE\">Dây Cách Điện Bắc Cầu</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC"
-msgid "This one goes up to 1000 kW."
-msgstr "Loại dây này có thể tải tới 1000 kW."
+msgid "This one goes up to 2000 kW."
+msgstr "Loại dây này có thể tải tới 2000 kW."
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT"
@@ -109,20 +109,20 @@ msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"
 msgid "Extreme Conductor"
 msgstr "Chất dẫn điện cực mạnh"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC"
 msgid "For those times you need a really big transformer."
 msgstr "Dành cho những lúc bạn cần một chiếc máy biến áp thật lớn."
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT"
-msgid "Limits <link=\"POWER\">Power</link> flowing through the Transformer to 100 kW"
-msgstr "Giới hạn <link=\"POWER\">Công suất</link> chạy qua Máy biến áp là 100 kW"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT"
+msgid "Limits <link=\"POWER\">Power</link> flowing through the Transformer to 50 kW"
+msgstr "Giới hạn <link=\"POWER\">Công suất</link> chạy qua Máy biến áp là 50 kW"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME"
-msgid "<link=\"POWERTRANSFORMER100KW\">100 kW Power Transformer</link>"
-msgstr "<link=\"POWERTRANSFORMER100KW\">Máy Biến Áp 100 kW</link>"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME"
+msgid "<link=\"POWERTRANSFORMER100KW\">50 kW Power Transformer</link>"
+msgstr "<link=\"POWERTRANSFORMER100KW\">Máy Biến Áp 50 kW</link>"
 
 #. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC"

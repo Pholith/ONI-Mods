@@ -2,6 +2,7 @@
   <PropertyGroup>
 	<DevModsDirectory Condition="'$(DevModsDirectory)' == ''">$(MSBuildThisFileDirectory)..\..\..\Klei\OxygenNotIncluded\mods\dev</DevModsDirectory>
 	<DeployMods Condition="'$(DeployMods)' == ''">true</DeployMods>
+	<DisableFastUpToDateCheck Condition="'$(MSBuildProjectName)' != 'Pholib' and '$(DeployMods)' == 'true'">true</DisableFastUpToDateCheck>
 	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
@@ -52,7 +53,7 @@
 	<ItemGroup Condition="'$(ModCopyAssets)' == 'true'">
 	  <ModAnim Include="$(MSBuildProjectDirectory)\anim\**\*" />
 	  <ModTranslations Include="$(MSBuildProjectDirectory)\translations\**\*" />
-	  <ModAssets Include="$(MSBuildProjectDirectory)\screen1.png" />
+	  <ModAssets Include="$(MSBuildProjectDirectory)\screen1.png" Condition="Exists('$(MSBuildProjectDirectory)\screen1.png')" />
 	  <ModAssets Include="$(MSBuildProjectDirectory)\mod.yaml" />
 	  <ModAssets Include="$(MSBuildProjectDirectory)\mod_info.yaml" />
 	  <ModWorldgen Include="$(MSBuildProjectDirectory)\worldgen\**\*"  />

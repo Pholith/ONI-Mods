@@ -3,3 +3,7 @@
 
 - Make the "NEED LIGHT" from ILoveSlickster translatable.
 - Check all worldgen mods with new worldgen and story traits
+
+- Improve discord RP status messagess
+
+- Non-Translatable strings on giga watt wire (see github issue)

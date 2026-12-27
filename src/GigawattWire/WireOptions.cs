@@ -36,13 +36,13 @@ namespace GigaWattWire
         [JsonProperty]
         public bool EnableGigaWattWire { get; set; }
 
-        [Option("Enable 100kW Transformer", "Uncheck this box will remove the 100kW transformer from the mod. It will not remove existing wire in a game.")]
+        [Option("Enable 50kW Transformer", "Uncheck this box will remove the 50kW transformer from the mod. It will not remove existing wire in a game.")]
         [JsonProperty]
-        public bool Enable100kWTransformer { get; set; }
+        public bool Enable50kWTransformer { get; set; }
 
         [Option("Enable 2MW Transformer", "Uncheck this box will remove the 2MW transformer from the mod. It will not remove existing wire in a game.")]
         [JsonProperty]
-        public bool Enable2MWTranformer { get; set; }
+        public bool Enable2MWTransformer { get; set; }
 
         public WireOptions()
         {
@@ -53,8 +53,8 @@ namespace GigaWattWire
             EnableMegaWattWire = true;
             EnableGigaWattWire = true;
             EnableJacketedWire = false;
-            Enable100kWTransformer = true;
-            Enable2MWTranformer = false;
+            Enable50kWTransformer = true;
+            Enable2MWTransformer = false;
         }
     }
 }

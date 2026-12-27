@@ -2,7 +2,7 @@
 
 namespace GigaWattWire
 {
-    public class PowerTransformer100kWConfig : IBuildingConfig
+    public class PowerTransformer50kWConfig : IBuildingConfig
     {
         public const string ID = "PowerTransformer100kW";
 
@@ -26,8 +26,8 @@ namespace GigaWattWire
             buildingDef.ExhaustKilowattsWhenActive = 0f;
             buildingDef.SelfHeatKilowattsWhenActive = 1f;
             buildingDef.Entombable = true;
-            buildingDef.GeneratorWattageRating = 100e3f;
-            buildingDef.GeneratorBaseCapacity = 100e3f;
+            buildingDef.GeneratorWattageRating = 50e3f;
+            buildingDef.GeneratorBaseCapacity = 50e3f;
             buildingDef.PermittedRotations = PermittedRotations.FlipH;
             return buildingDef;
         }

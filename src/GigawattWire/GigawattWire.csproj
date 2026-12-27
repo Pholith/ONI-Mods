@@ -59,7 +59,7 @@
     <Compile Include="MegawattWireBridgeConfig.cs" />
     <Compile Include="MegawattWireConfig.cs" />
     <Compile Include="PowerTransformer2MWConfig.cs" />
-    <Compile Include="PowerTransformer100kWConfig.cs" />
+    <Compile Include="PowerTransformer50kWConfig.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -28,7 +28,7 @@ namespace GigaWattWire
 
             public static LocString EFFECT = string.Concat("Carries even more ", FormatAsLink("Wattage", "POWER"), " than a ", FormatAsLink("Jacked Wire", "WIREREFINEDHIGHWATTAGE"), " without overloading.\n\nCannot be run through wall and floor tile.");
 
-            public static LocString DESC = "This one goes up to 1000 kW.";
+            public static LocString DESC = "This one goes up to 2000 kW.";
         }
         public static class MEGAWATTWIREBRIDGE
         {
@@ -56,11 +56,11 @@ namespace GigaWattWire
 
             public static LocString DESC = "Joint plates can run Giga-Watt wires through walls without leaking gas or liquid.";
         }
-        public static class POWERTRANSFORMER100KW
+        public static class POWERTRANSFORMER50KW
         {
-            public static LocString NAME = FormatAsLink("100 kW Power Transformer", "POWERTRANSFORMER100KW");
+            public static LocString NAME = FormatAsLink("50 kW Power Transformer", "POWERTRANSFORMER100KW");
 
-            public static LocString EFFECT = string.Concat("Limits ", FormatAsLink("Power", "POWER"), " flowing through the Transformer to 100 kW");
+            public static LocString EFFECT = string.Concat("Limits ", FormatAsLink("Power", "POWER"), " flowing through the Transformer to 50 kW");
 
             public static LocString DESC = "For those times you need a really big transformer.";
         }

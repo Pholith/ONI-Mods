@@ -116,8 +116,8 @@ msgstr "<link=\"JACKETEDWIREBRIDGE\">Pont de câble isolé</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC"
-msgid "This one goes up to 1000 kW."
-msgstr "Celui-ci atteint jusqu’à 1000 kW."
+msgid "This one goes up to 2000 kW."
+msgstr "Celui-ci atteint jusqu’à 2000 kW."
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT"
@@ -177,30 +177,30 @@ msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR"
 msgid "Conductor"
 msgstr "Conducteur"
 
-#. GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID
+#. WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"
 msgid "Extreme Conductor"
 msgstr "Conducteur extrême"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC"
 msgid "For those times you need a really big transformer."
 msgstr ""
 "Pour les moments où vous avez besoin d’un transformateur vraiment puissant."
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT"
 msgid ""
-"Limits <link=\"POWER\">Power</link> flowing through the Transformer to 100 kW"
+"Limits <link=\"POWER\">Power</link> flowing through the Transformer to 50 kW"
 msgstr ""
 "Limite la <link=\"POWER\">puissance</link> circulant dans le transformateur "
-"à 100 kW."
+"à 50 kW."
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME"
-msgid "<link=\"POWERTRANSFORMER100KW\">100 kW Power Transformer</link>"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME"
+msgid "<link=\"POWERTRANSFORMER100KW\">50 kW Power Transformer</link>"
 msgstr ""
-"<link=\"POWERTRANSFORMER100KW\">Transformateur de puissance 100 kW</link>"
+"<link=\"POWERTRANSFORMER100KW\">Transformateur de puissance 50 kW</link>"
 
 #. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC"
@@ -221,7 +221,7 @@ msgstr ""
 msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.NAME"
 msgid "<link=\"POWERTRANSFORMER2MW\">2 MW Power Transformer</link>"
 msgstr ""
-"<link=\"POWERTRANSFORMER100KW\">Transformateur de puissance 2 MW</link>"
+"<link=\"POWERTRANSFORMER2MW\">Transformateur de puissance 2 MW</link>"
 
 #. GigaWattWire.WIRE_STRINGS.UI.UNITSUFFIXES.ELECTRICAL.GIGAWATT
 msgctxt "GigaWattWire.WIRE_STRINGS.UI.UNITSUFFIXES.ELECTRICAL.GIGAWATT"

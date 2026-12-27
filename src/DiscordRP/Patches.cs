@@ -192,7 +192,9 @@ namespace DiscordRPMod
 
         private static string GetSpacedOutLink(string worldNameLink)
         {
+
             Logs.Log($"Detected world name: {worldNameLink} (SpacedOut)");
+            worldNameLink = worldNameLink.Replace("_", " ");
             if (worldNameLink.StartsWith("Terrania")) worldNameLink = "Terrania_Asteroid.png";
             if (worldNameLink.StartsWith("Folia")) worldNameLink = "Folia_Asteroid.png";
             if (worldNameLink.StartsWith("Quagmiris")) worldNameLink = "Quagmiris_Asteroid.png";
@@ -206,11 +208,13 @@ namespace DiscordRPMod
             if (worldNameLink.StartsWith("Arboria")) worldNameLink = "Arboria_Asteroid_(Spaced_Out).png";
             if (worldNameLink.StartsWith("Aridio")) worldNameLink = "Aridio_Asteroid_(Spaced_Out).png";
             if (worldNameLink.StartsWith("Volcanea")) worldNameLink = "Volcanea_Asteroid_(Spaced_Out).png";
+
             if (worldNameLink.Contains("Metallic Swampy")) worldNameLink = "Metallic_Swampy_Asteroid.png";
             if (worldNameLink.Contains("Frozen Forest")) worldNameLink = "Frozen_Forest_Asteroid.png";
             if (worldNameLink.Contains("The Desolands")) worldNameLink = "The_Desolands_Asteroid.png";
             if (worldNameLink.Contains("Flipped")) worldNameLink = "Flipped_Asteroid.png";
             if (worldNameLink.Contains("Radioactive Ocean")) worldNameLink = "Radioactive_Ocean_Asteroid.png";
+
             if (worldNameLink.StartsWith("Ceres")) worldNameLink = "Ceres_Asteroid_(Spaced_Out).png";
             if (worldNameLink.StartsWith("Blasted Ceres")) worldNameLink = "Blasted_Ceres_Asteroid_(Spaced_Out).png";
             if (worldNameLink.StartsWith("Ceres Mantle")) worldNameLink = "Ceres_Mantle_Asteroid.png";

@@ -92,8 +92,8 @@ msgstr "<link=\"JACKETEDWIREBRIDGE\">绝缘导线桥</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.DESC"
-msgid "This one goes up to 1000 kW."
-msgstr "这种线材可以承载 1000 千瓦的功率。"
+msgid "This one goes up to 2000 kW."
+msgstr "这种线材可以承载 2000 千瓦的功率。"
 
 #. GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT
 msgctxt "GigaWattWire.WIRE_STRINGS.MEGAWATTWIRE.EFFECT"
@@ -147,20 +147,20 @@ msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"
 msgid "Extreme Conductor"
 msgstr "导热质"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.DESC"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.DESC"
 msgid "For those times you need a really big transformer."
 msgstr "用于那些你需要超大型的变压器的场景。"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.EFFECT"
-msgid "Limits <link=\"POWER\">Power</link> flowing through the Transformer to 100 kW"
-msgstr "限制流过变压器的<link=\"POWER\">电力</link>为 100 千瓦"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.EFFECT"
+msgid "Limits <link=\"POWER\">Power</link> flowing through the Transformer to 50 kW"
+msgstr "限制流过变压器的<link=\"POWER\">电力</link>为 50 千瓦"
 
-#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME
-msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER100KW.NAME"
-msgid "<link=\"POWERTRANSFORMER100KW\">100 kW Power Transformer</link>"
-msgstr "<link=\"POWERTRANSFORMER100KW\">100千瓦变压器</link>"
+#. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME
+msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER50KW.NAME"
+msgid "<link=\"POWERTRANSFORMER100KW\">50 kW Power Transformer</link>"
+msgstr "<link=\"POWERTRANSFORMER100KW\">50千瓦变压器</link>"
 
 #. GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC
 msgctxt "GigaWattWire.WIRE_STRINGS.POWERTRANSFORMER2MW.DESC"

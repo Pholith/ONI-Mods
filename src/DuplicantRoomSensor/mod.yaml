@@ -1,3 +1,3 @@
 title: Duplicant Room Sensor
-description:
+description: Get a logic signal for the number of duplicants in a room.
 staticID: DuplicantRoomSensor

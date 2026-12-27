@@ -17,7 +17,7 @@ namespace GigaWattWire
 
         public override void DoPostConfigureComplete(GameObject go)
         {
-            DoPostConfigureComplete(WirePatchs.WattageRating.Max1MW.ToWireWattageRating(), go);
+            DoPostConfigureComplete(WirePatchs.WattageRating.Max2MW.ToWireWattageRating(), go);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
