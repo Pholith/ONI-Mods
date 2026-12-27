@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace HeliumExtractor
 {
-
     public class HeliumExtractorConfig : IBuildingConfig
     {
 

@@ -5,3 +5,4 @@
 
 - Improve discord RP status messagess
 
+- Add a "Open folder" button to hdscreenshot mod
