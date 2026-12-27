@@ -2,3 +2,4 @@
 
 
 - Make the "NEED LIGHT" from ILoveSlickster translatable.
+- Check all worldgen mods with new worldgen and story traits
