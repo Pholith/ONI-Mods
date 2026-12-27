@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using KMod;
 using PeterHan.PLib.Core;
+using PeterHan.PLib.Database;
 using PeterHan.PLib.Options;
 using STRINGS;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace CustomizableSpeed
             base.OnLoad(harmony);
             PUtil.InitLibrary();
             new POptions().RegisterOptions(this, typeof(SpeedOptions));
+            new PLocalization().Register();
         }
     }
 

@@ -39,9 +39,9 @@ namespace ILoveSlicksters
             base.OnPrefabInit();
             if (NeedLiquid == null)
             {
+                Strings.Add("STRINGS.CREATURES.STATUSITEMS.NEEDLIQUID.NAME", PHO_STRINGS.NEEDLIQUID.NAME);
+                Strings.Add("STRINGS.CREATURES.STATUSITEMS.NEEDLIQUID.TOOLTIP", PHO_STRINGS.NEEDLIQUID.TOOLTIP);
                 NeedLiquid = new StatusItem("NeedLiquid", "CREATURES", "status_item_plant_liquid", StatusItem.IconType.Custom, NotificationType.BadMinor, false, OverlayModes.None.ID, true, StatusItem.ALL_OVERLAYS);
-                Strings.Add($"STRINGS.CREATURES.STATUSITEMS.NEEDLIQUID.NAME", "Need Liquid");
-                Strings.Add($"STRINGS.CREATURES.STATUSITEMS.NEEDLIQUID.TOOLTIP", "This creature must be in water to survive !");
                 NeedLiquid.resolveStringCallback = ((string str, object data) => str);
             }
 

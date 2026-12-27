@@ -169,13 +169,18 @@ msgstr "<link=\"MEGAWATTWIREBRIDGE\">Plaque de jonction Méga-Watt</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR"
-msgid "Conductor"
-msgstr "Conducteur"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">Conducteur</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR"
-msgid "Conductor"
-msgstr "Conducteur"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">Conducteur</link>"
+
+#. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC"
+msgid "Conductive material used to build high-power electrical wires."
+msgstr "Matériau conducteur utilisé dans la fabrication de câbles électriques de forte puissance."
 
 #. WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"

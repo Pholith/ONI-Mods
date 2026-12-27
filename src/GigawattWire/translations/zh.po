@@ -134,13 +134,18 @@ msgstr "<link=\"MEGAWATTWIREBRIDGE\">兆瓦级接合板</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR"
-msgid "Conductor"
-msgstr "导体"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">导体</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR"
-msgid "Conductor"
-msgstr "导体"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">导体</link>"
+
+#. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC"
+msgid "Conductive material used to build high-power electrical wires."
+msgstr "用于制造大功率电线的导电材料。"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"

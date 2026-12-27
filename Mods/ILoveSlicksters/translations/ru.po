@@ -13,6 +13,26 @@ msgstr ""
 "POT Version: 2.0\n"
 "X-Generator: Poedit 3.8\n"
 
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.NAME
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.NAME"
+msgid "Need Light"
+msgstr "Нуждается в свете"
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.TOOLTIP
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.TOOLTIP"
+msgid "This creature needs light to live properly."
+msgstr "Для нормальной жизни этому существу нужен свет."
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.NAME
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.NAME"
+msgid "Need Liquid"
+msgstr "Нуждается в жидкости"
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.TOOLTIP
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.TOOLTIP"
+msgid "This creature must be in water to survive !"
+msgstr "Чтобы выжить, это существо должно находиться в воде!"
+
 #. ILoveSlicksters.PHO_STRINGS.DROWNING.NAME
 msgctxt "ILoveSlicksters.PHO_STRINGS.DROWNING.NAME"
 msgid "Drowning"

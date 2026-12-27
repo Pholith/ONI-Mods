@@ -1,7 +1,9 @@
 ﻿using HarmonyLib;
 using KMod;
+using PeterHan.PLib.Core;
 using PeterHan.PLib.Database;
 using PeterHan.PLib.Options;
+using PeterHan.PLib.PatchManager;
 using Pholib;
 using System;
 using System.Collections;
@@ -22,13 +24,21 @@ namespace GigaWattWire
                 GameOnLoadPatch.ReadSettings();
 
                 new PLocalization().Register();
-
-                Strings.Add($"STRINGS.MISC.TAGS.CONDUCTOR", WIRE_STRINGS.MISC.TAGS.CONDUCTOR);
-                Strings.Add($"STRINGS.MISC.TAGS.CONDUCTOR_DESC", WIRE_STRINGS.MISC.TAGS.CONDUCTOR);
-                Strings.Add($"STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID", WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID);
-
                 Utilities.GenerateStringsTemplate(typeof(WIRE_STRINGS));
+            }
+        }
 
+        [HarmonyPatch(typeof(Localization), nameof(Localization.Initialize))]
+        public static class GigawattWire_LocalizationInitializePatch
+        {
+            // PLib applies translations in its own Localization.Initialize postfix.
+            [HarmonyPriority(Priority.Last)]
+            public static void Postfix()
+            {
+                Strings.Add("STRINGS.MISC.TAGS.CONDUCTOR", WIRE_STRINGS.MISC.TAGS.CONDUCTOR);
+                Strings.Add("STRINGS.MISC.TAGS.CONDUCTOR_DESC", WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC);
+                Strings.Add("STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID", WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID);
+                TagManager.Create(ConductorTag.ToString(), WIRE_STRINGS.MISC.CONDUCTOR);
             }
         }
 

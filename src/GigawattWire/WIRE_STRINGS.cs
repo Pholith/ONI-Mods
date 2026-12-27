@@ -91,10 +91,11 @@ namespace GigaWattWire
         {
             public static class TAGS
             {
-                public static LocString CONDUCTOR = "Conductor";
+                public static LocString CONDUCTOR = FormatAsLink("Conductor", "CONDUCTOR");
+                public static LocString CONDUCTOR_DESC = "Conductive material used to build high-power electrical wires.";
                 public static LocString TEMPCONDUCTORSOLID= "Extreme Conductor";
             }
-            public static LocString CONDUCTOR = "Conductor";
+            public static LocString CONDUCTOR = FormatAsLink("Conductor", "CONDUCTOR");
         }
     }
 }

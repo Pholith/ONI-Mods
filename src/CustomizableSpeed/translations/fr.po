@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. CustomizableSpeed.SPEED_STRINGS.SLOW
+msgctxt "CustomizableSpeed.SPEED_STRINGS.SLOW"
+msgid "Slow speed"
+msgstr "Vitesse lente"
+
+#. CustomizableSpeed.SPEED_STRINGS.NORMAL
+msgctxt "CustomizableSpeed.SPEED_STRINGS.NORMAL"
+msgid "Normal speed"
+msgstr "Vitesse normale"
+
+#. CustomizableSpeed.SPEED_STRINGS.SUPER
+msgctxt "CustomizableSpeed.SPEED_STRINGS.SUPER"
+msgid "Super speed"
+msgstr "Vitesse rapide"
+

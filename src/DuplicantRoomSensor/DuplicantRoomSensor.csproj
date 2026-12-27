@@ -65,6 +65,7 @@
     <None Include="anim\duplicant_room_sensor\duplicant_room_sensor\critter_Sensor_build.bytes">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="translations\fr.po" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="0Harmony">

@@ -178,6 +178,18 @@ namespace ILoveSlicksters
         }
 
 
+        public static class NEEDLIQUID
+        {
+            public static LocString NAME = "Need Liquid";
+            public static LocString TOOLTIP = "This creature must be in water to survive !";
+        }
+
+        public static class NEEDLIGHT
+        {
+            public static LocString NAME = "Need Light";
+            public static LocString TOOLTIP = "This creature needs light to live properly.";
+        }
+
         public static class DROWNING
         {
 

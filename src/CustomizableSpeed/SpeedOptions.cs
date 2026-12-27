@@ -3,22 +3,29 @@ using PeterHan.PLib.Options;
 
 namespace CustomizableSpeed
 {
+    public static class SPEED_STRINGS
+    {
+        public static LocString SLOW = "Slow speed";
+        public static LocString NORMAL = "Normal speed";
+        public static LocString SUPER = "Super speed";
+    }
+
     [JsonObject(MemberSerialization.OptIn)]
     [ModInfo("https://github.com/Pholith/ONI-Mods")]
     public class SpeedOptions
     {
 
-        [Option("Slow speed", "")]
+        [Option("CustomizableSpeed.SPEED_STRINGS.SLOW", "")]
         [Limit(0, 10)]
         [JsonProperty]
         public float slowSpeed { get; set; }
 
-        [Option("Normal speed", "")]
+        [Option("CustomizableSpeed.SPEED_STRINGS.NORMAL", "")]
         [Limit(0, 20)]
         [JsonProperty]
         public float normalSpeed { get; set; }
 
-        [Option("Super speed", "")]
+        [Option("CustomizableSpeed.SPEED_STRINGS.SUPER", "")]
         [Limit(0, 30)]
         [JsonProperty]
         public float superSpeed { get; set; }

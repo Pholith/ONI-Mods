@@ -96,13 +96,18 @@ msgstr "<link=\"MEGAWATTWIREBRIDGE\">Dây Mega-Watt Bắc Cầu</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.CONDUCTOR"
-msgid "Conductor"
-msgstr "Chất dẫn điện"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">Chất dẫn điện</link>"
 
 #. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR"
-msgid "Conductor"
-msgstr "Chất dẫn điện"
+msgid "<link=\"CONDUCTOR\">Conductor</link>"
+msgstr "<link=\"CONDUCTOR\">Chất dẫn điện</link>"
+
+#. GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC
+msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.CONDUCTOR_DESC"
+msgid "Conductive material used to build high-power electrical wires."
+msgstr "Vật liệu dẫn điện dùng để chế tạo dây điện công suất lớn."
 
 #. GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID
 msgctxt "GigaWattWire.WIRE_STRINGS.MISC.TAGS.TEMPCONDUCTORSOLID"

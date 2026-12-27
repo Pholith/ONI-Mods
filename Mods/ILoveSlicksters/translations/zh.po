@@ -13,6 +13,26 @@ msgstr ""
 "Application: Oxygen Not IncludedPOT Version: 2.0\n"
 "X-Generator: Poedit 3.6\n"
 
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.NAME
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.NAME"
+msgid "Need Light"
+msgstr "需要光照"
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.TOOLTIP
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIGHT.TOOLTIP"
+msgid "This creature needs light to live properly."
+msgstr "这种生物需要光照才能正常生活。"
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.NAME
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.NAME"
+msgid "Need Liquid"
+msgstr "需要液体"
+
+#. ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.TOOLTIP
+msgctxt "ILoveSlicksters.PHO_STRINGS.NEEDLIQUID.TOOLTIP"
+msgid "This creature must be in water to survive !"
+msgstr "这种生物必须待在水中才能生存！"
+
 #. ILoveSlicksters.PHO_STRINGS.DROWNING.NAME
 msgctxt "ILoveSlicksters.PHO_STRINGS.DROWNING.NAME"
 msgid "Drowning"

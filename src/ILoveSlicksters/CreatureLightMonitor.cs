@@ -12,7 +12,7 @@ namespace ILoveSlicksters
             default_state = satisfiedState;
 
             // Create and configure the light effect
-            Effect needLightEffect = new Effect("NeedLight", "Need Light", "This creature needs light to live properly.", 0f, true, true, true);
+            Effect needLightEffect = new Effect("NeedLight", PHO_STRINGS.NEEDLIGHT.NAME, PHO_STRINGS.NEEDLIGHT.TOOLTIP, 0f, true, true, true);
             needLightEffect.Add(new AttributeModifier(Db.Get().CritterAttributes.Metabolism.Id, -40f, CREATURES.MODIFIERS.MISERABLE.NAME));
             needLightEffect.Add(new AttributeModifier(Db.Get().CritterAttributes.Happiness.Id, -10f, CREATURES.MODIFIERS.MISERABLE.NAME));
 
