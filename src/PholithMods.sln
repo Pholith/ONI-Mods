@@ -17,6 +17,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 		..\.gitignore = ..\.gitignore
+		Directory.Build.targets = Directory.Build.targets
 		HarmonyTemplate.snippet = HarmonyTemplate.snippet
 		..\..\..\Klei\OxygenNotIncluded\mods\mods.json = ..\..\..\Klei\OxygenNotIncluded\mods\mods.json
 		C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player.log = C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player.log

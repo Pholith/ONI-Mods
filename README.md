@@ -35,6 +35,8 @@ The `PholithDuplicant` project also needs `DuperyFixed.dll`.
 `Void` references `CarePackageMod\CarePackagesMod.dll`. 
 Copy the required game DLLs from your installation rather than committing them to this repository.
 
+After building, all DLLs except the mod's own DLL and all `.deps.json` files are deleted from the output and, when deployment is enabled, from the mod's development deployment folder, including its subfolders. Other stale deployment files are not cleaned automatically. Dependencies not merged into the mod DLL must be provided by the game or another available source at runtime.
+
 Mod-specific build options are grouped in `PropertyGroup Label="ModBuild"` in the relevant project files.    
 `ModNeedsRepack` enables dependency merging (PLib most of the time).    
 `ModCopyAssets` enables copying the mod's resources (Animations, translation...).    

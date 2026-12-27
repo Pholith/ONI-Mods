@@ -18,19 +18,37 @@
 			 AssemblyFile="$(PkgILRepack_Lib_MSBuild_Task)\build\ILRepack.Lib.MSBuild.Task.dll"
 			 Condition="'$(ModNeedsRepack)' == 'true'" />
 
-  <Target Name="ExcludeMergedReferencesFromCopy"
-          BeforeTargets="_CopyFilesMarkedCopyLocal"
-          Condition="'$(ModNeedsRepack)' == 'true'">
+
+	<!-- Clean mod output folder before build. -->
+	<Target Name="CleanModOutput"
+		  BeforeTargets="BeforeBuild"
+		  Condition="'$(MSBuildProjectName)' != 'Pholib'">
+	<Error Condition="'$(TargetDir)' == ''" Text="Refusing to clean an empty mod output path." />
+	<PropertyGroup>
+	  <_ModOutputRoot>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\Mods'))</_ModOutputRoot>
+	  <_ModOutputParent>$([MSBuild]::NormalizePath('$(TargetDir)', '..'))</_ModOutputParent>
+	</PropertyGroup>
+	<Error Condition="'$(_ModOutputParent)' != '$(_ModOutputRoot)'"
+		   Text="Refusing to clean '$(TargetDir)': the mod output must be a direct subdirectory of '$(_ModOutputRoot)'." />
+	<RemoveDir Directories="$(TargetDir)" />
+  </Target>
+
+	<!-- Don't copy others required Dlls. -->
+	<Target Name="ExcludeMergedReferencesFromCopy"
+		  BeforeTargets="_CopyFilesMarkedCopyLocal"
+		  Condition="'$(ModNeedsRepack)' == 'true'">
     <ItemGroup>
       <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
-                               Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'PLib' or '%(ReferenceCopyLocalPaths.Filename)' == 'DiscordRPC' or '%(ReferenceCopyLocalPaths.Filename)' == 'Pholib'" />
+                               Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'PLib' or 
+										  '%(ReferenceCopyLocalPaths.Filename)' == 'DiscordRPC' or
+										  '%(ReferenceCopyLocalPaths.Filename)' == 'Pholib'" />
     </ItemGroup>
   </Target>
 
   <!-- Copy assets, merge dependencies, then deploy the finished mod. -->
   <Target Name="PackageAndDeployMod"
 		  AfterTargets="Build"
-		  Condition="'$(MSBuildProjectName)' != 'Pholib' and '$(IsCrossTargetingBuild)' != 'true'">
+		  Condition="'$(MSBuildProjectName)' != 'Pholib'">
 	<ItemGroup Condition="'$(ModCopyAssets)' == 'true'">
 	  <ModAnim Include="$(MSBuildProjectDirectory)\anim\**\*" />
 	  <ModTranslations Include="$(MSBuildProjectDirectory)\translations\**\*" />
@@ -59,22 +77,32 @@
 	<Copy SourceFiles="@(ModTemplates)"
 		  DestinationFiles="@(ModTemplates->'$(TargetDir)templates\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
 
-	<CallTarget Targets="RepackMod" Condition="'$(ModNeedsRepack)' == 'true'" />
+	  <CallTarget Targets="RepackMod" Condition="'$(ModNeedsRepack)' == 'true'" />
 
-	<ItemGroup Condition="'$(DeployMods)' == 'true'">
-	  <ModOutput Include="$(TargetDir)**\*" />
-	  <ModOutput Remove="$(TargetDir)PLib.dll;
-						 $(TargetDir)PLib.xml;
-						 $(TargetDir)DiscordRPC.dll;
-						 $(TargetDir)Pholib.dll"
-				 Condition="'$(ModNeedsRepack)' == 'true'" />
-	</ItemGroup>
-	<Copy SourceFiles="@(ModOutput)"
-		  DestinationFiles="@(ModOutput->'$(DevModsDirectory)\$(MSBuildProjectName)\%(RecursiveDir)%(Filename)%(Extension)')"
-		  SkipUnchangedFiles="true" Condition="'$(DeployMods)' == 'true'" />
+	  <!-- Remove unwanted files without deleting the mod's own DLL. -->
+	  <ItemGroup>
+		<UnwantedModFiles Include="$(TargetDir)**\*.dll;$(TargetDir)**\*.deps.json"
+						  Exclude="$(TargetPath)" />
+		<UnwantedDeployedFiles Include="$(DevModsDirectory)\$(MSBuildProjectName)\**\*.dll;
+							   $(DevModsDirectory)\$(MSBuildProjectName)\**\*.deps.json;
+							   $(DevModsDirectory)\$(MSBuildProjectName)\**\*.dll.config"
+							   Exclude="$(DevModsDirectory)\$(MSBuildProjectName)\$(TargetFileName)"
+							   Condition="'$(DeployMods)' == 'true'" />
+	  </ItemGroup>
+	  <Delete Files="@(UnwantedModFiles);@(UnwantedDeployedFiles)" />
+
+	  <!-- Deploy to /dev folder -->
+	  <ItemGroup Condition="'$(DeployMods)' == 'true'">
+		<ModOutput Include="$(TargetDir)**\*" />
+		<ModOutput Remove="$(TargetDir)PLib.xml" />
+	  </ItemGroup>
+	  <Copy SourceFiles="@(ModOutput)"
+			DestinationFiles="@(ModOutput->'$(DevModsDirectory)\$(MSBuildProjectName)\%(RecursiveDir)%(Filename)%(Extension)')"
+			SkipUnchangedFiles="true" Condition="'$(DeployMods)' == 'true'" />
   </Target>
 
-  <Target Name="RepackMod">
+	<!-- Repack dlls into the main dll. -->
+	<Target Name="RepackMod">
 	<ItemGroup>
 	  <ModRepackDependency Include="@(ReferencePath)"
 						   Condition="'%(ReferencePath.Filename)' == 'PLib' or '%(ReferencePath.Filename)' == 'DiscordRPC' or '%(ReferencePath.Filename)' == 'Pholib'" />

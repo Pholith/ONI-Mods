@@ -14,7 +14,6 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <PropertyGroup Label="ModBuild">
-    <DevModsDirectory Condition="'$(DevModsDirectory)' == ''">$(MSBuildProjectDirectory)\..\..\..\..\Klei\OxygenNotIncluded\mods\dev</DevModsDirectory>
   </PropertyGroup>
   <PropertyGroup>
     <FileAlignment>512</FileAlignment>
@@ -68,12 +67,4 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <Target Name="DeployOldSteamTurbine" AfterTargets="Build" Condition="'$(DeployMods)' == 'true'">
-    <ItemGroup>
-      <OldSteamTurbineOutput Include="$(TargetDir)**\*" />
-    </ItemGroup>
-    <Copy SourceFiles="@(OldSteamTurbineOutput)"
-          DestinationFiles="@(OldSteamTurbineOutput->'$(DevModsDirectory)\$(MSBuildProjectName)\%(RecursiveDir)%(Filename)%(Extension)')"
-          SkipUnchangedFiles="true" />
-  </Target>
 </Project>
