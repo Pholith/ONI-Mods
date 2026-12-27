@@ -20,9 +20,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Directory.Build.targets = Directory.Build.targets
 		HarmonyTemplate.snippet = HarmonyTemplate.snippet
 		..\..\..\Klei\OxygenNotIncluded\mods\mods.json = ..\..\..\Klei\OxygenNotIncluded\mods\mods.json
+		C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player-prev.log = C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player-prev.log
 		C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player.log = C:\Users\vince\AppData\LocalLow\Klei\Oxygen Not Included\Player.log
 		..\README.md = ..\README.md
 		StaticMethod.snippet = StaticMethod.snippet
+		TODO_LIST.txt = TODO_LIST.txt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ILoveSlicksters", "ILoveSlicksters\ILoveSlicksters.csproj", "{9045D35E-DD73-4462-B9C7-50E91F737544}"

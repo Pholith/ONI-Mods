@@ -33,7 +33,7 @@ namespace ILoveSlicksters
         public bool Drowning => drowning;
 
         private StatusItem NeedLiquid;
-        
+
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
@@ -65,7 +65,7 @@ namespace ILoveSlicksters
             SlicedUpdaterSim1000ms<GasDrowningMonitor>.instance.RegisterUpdate1000ms(this);
             OnMove();
             CheckDrowning();
-            this.cellChangedHandlerID = Singleton<CellChangeMonitor>.Instance.RegisterCellChangedHandler(transform, OnMoveDispatcher, this,  "GasDrowningMonitor.OnSpawn");
+            cellChangedHandlerID = base.Subscribe(GameHashes.CellChanged.GetHashCode(), GasDrowningMonitor.OnMoveDelegate, this);
 
         }
 
@@ -78,14 +78,14 @@ namespace ILoveSlicksters
             }
             else
             {
-                partitionerEntry = GameScenePartitioner.Instance.Add("GasDrowningMonitor.OnSpawn", gameObject, occupyArea.GetExtents(), GameScenePartitioner.Instance.liquidChangedLayer, new Action<object>(OnLiquidChanged));
+                partitionerEntry = GameScenePartitioner.Instance.Add_obsolete("GasDrowningMonitor.OnSpawn", gameObject, occupyArea.GetExtents(), GameScenePartitioner.Instance.liquidChangedLayer, new Action<object>(OnLiquidChanged));
             }
             CheckDrowning();
         }
-        
+
         protected override void OnCleanUp()
         {
-            Singleton<CellChangeMonitor>.Instance.UnregisterCellChangedHandler(ref this.cellChangedHandlerID);
+            base.Unsubscribe(ref cellChangedHandlerID);
             GameScenePartitioner.Instance.Free(ref partitionerEntry);
             SlicedUpdaterSim1000ms<GasDrowningMonitor>.instance.UnregisterUpdate1000ms(this);
             base.OnCleanUp();
@@ -206,11 +206,6 @@ namespace ILoveSlicksters
             }
         }
 
-        private static readonly Action<object> OnMoveDispatcher = delegate (object obj)
-        {
-            Unsafe.As<GasDrowningMonitor>(obj).OnMove();
-        };
-
         [MyCmpReq]
         private readonly KSelectable selectable;
 
@@ -228,7 +223,7 @@ namespace ILoveSlicksters
 
         private bool drowning;
 
-        private ulong cellChangedHandlerID;
+        private int cellChangedHandlerID = -1;
 
         public bool canDrownToDeath = true;
         public SimHashes[] liquidsLivable = null;
@@ -239,6 +234,10 @@ namespace ILoveSlicksters
 
         public static Effect drowningEffect;
 
+        private static readonly Action<object, object> OnMoveDelegate = delegate (object context, object data)
+        {
+            Unsafe.As<GasDrowningMonitor>(context).OnMove();
+        };
         private static readonly Func<int, object, bool> CellSafeTestDelegate = (int testCell, object data) => CellSafeTest(testCell, data);
     }
 }
