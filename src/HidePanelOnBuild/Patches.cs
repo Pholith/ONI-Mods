@@ -10,6 +10,8 @@ namespace HidePanelOnBuild
         {
             public static bool Prefix()
             {
+                // Clear widgets left by the previous tool without drawing the build panel.
+                HoverTextScreen.Instance.BeginDrawing().EndDrawing();
                 return false;
             }
         }
